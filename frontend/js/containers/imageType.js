@@ -1,7 +1,6 @@
 import wasImage from 'url:../../img/orderTypes/websphere.png'
 import wildflyImage from 'url:../../img/orderTypes/wildfly.png'
 import securityImage from 'url:../../img/orderTypes/security.png'
-import openamImage from 'url:../../img/orderTypes/openam.png'
 import redhatImage from 'url:../../img/orderTypes/redhat.png'
 import dbImage from 'url:../../img/orderTypes/oracle.png'
 import windowsImage from 'url:../../img/orderTypes/windows.png'
@@ -18,9 +17,6 @@ export default function imageType(orderDescription) {
   }
 
   switch (orderDescription.toLowerCase()) {
-    case 'openam server':
-    case 'openam proxy':
-      return openamImage
     case 'was deployment manager':
     case 'was nodes':
     case 'was9 nodes':
