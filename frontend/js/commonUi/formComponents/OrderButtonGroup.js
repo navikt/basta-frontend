@@ -2,8 +2,8 @@ import React from 'react'
 import PropTypes from 'prop-types'
 import { isAvailable } from '../../common/utils'
 
-export const OrderButtonGroup = props => {
-  const { label, value, description, alternatives, roles, onChange } = props
+export const OrderButtonGroup = (props) => {
+  const { label, value, description, alternatives, roles, onChange, disabledValues = [] } = props
   return (
     <div className="formComponentGrid">
       <div className="formComponentField">
@@ -19,7 +19,14 @@ export const OrderButtonGroup = props => {
           {alternatives.map((alt, idx) => {
             return isAvailable(alt.access, roles) ? (
               <button
-                className={alt.value === value ? 'active' : null}
+                className={
+                  disabledValues.includes(alt.value)
+                    ? 'disabled'
+                    : alt.value === value
+                      ? 'active'
+                      : null
+                }
+                disabled={disabledValues.includes(alt.value)}
                 key={idx}
                 onClick={() => onChange(alt.value)}
               >
@@ -45,9 +52,10 @@ OrderButtonGroup.propTypes = {
   description: PropTypes.string,
   value: PropTypes.string,
   alternatives: PropTypes.array,
+  disabledValues: PropTypes.arrayOf(PropTypes.string),
   access: PropTypes.array,
   roles: PropTypes.array,
-  onChange: PropTypes.func
+  onChange: PropTypes.func,
 }
 
 export default OrderButtonGroup

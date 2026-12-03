@@ -24,7 +24,7 @@ export class CertificateOrderForm extends Component {
   constructor(props) {
     super(props)
     this.state = {
-      environmentClass: 'u',
+      environmentClass: 'q',
       ...initialState,
     }
   }
@@ -53,7 +53,7 @@ export class CertificateOrderForm extends Component {
   }
 
   validOrder() {
-    return this.state.application !== ''
+    return !['u', 't'].includes(this.state.environmentClass) && this.state.application !== ''
   }
 
   render() {
@@ -71,6 +71,7 @@ export class CertificateOrderForm extends Component {
           </div>
           <div className="orderFormItems">
             <EnvironmentClassButtonGroup
+              disabledValues={['u', 't']}
               value={environmentClass}
               onChange={(v) => this.handleChange('environmentClass', v)}
             />

@@ -29,7 +29,7 @@ export class OracleDbOrderForm extends Component {
   constructor(props) {
     super(props)
     this.state = {
-      environmentClass: 'u',
+      environmentClass: 'q',
       ...initialState,
     }
   }
@@ -62,6 +62,7 @@ export class OracleDbOrderForm extends Component {
   validOrder() {
     const { environmentName, applicationName, databaseName, fasitAlias, dbTemplate } = this.state
     return (
+      !['u', 't'].includes(this.state.environmentClass) &&
       environmentName.length > 0 &&
       applicationName.length > 0 &&
       databaseName.length > 0 &&
@@ -126,6 +127,7 @@ export class OracleDbOrderForm extends Component {
           </div>
           <div className="orderFormItems">
             <EnvironmentClassButtonGroup
+              disabledValues={['u', 't']}
               value={environmentClass}
               onChange={(v) => this.handleChange('environmentClass', v)}
             />

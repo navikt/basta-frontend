@@ -1,5 +1,5 @@
 import React from 'react'
-import { render } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { OrderButtonGroup } from './OrderButtonGroup'
 
 describe('(Component) OrderButtonGroup', () => {
@@ -20,5 +20,30 @@ describe('(Component) OrderButtonGroup', () => {
   it('Gives us a disabled button if no roles match access requirements', () => {
     const { container } = render(<OrderButtonGroup alternatives={alternatives} roles={roles} />)
     expect(container.querySelectorAll('button.disabled').length).toBe(1)
+  })
+
+  it('prevents selection of disabled values without disabling other alternatives', () => {
+    const onChange = jest.fn()
+    render(
+      <OrderButtonGroup
+        alternatives={[
+          { label: 'Development', value: 'u' },
+          { label: 'Test', value: 't' },
+          { label: 'PreProd', value: 'q' },
+        ]}
+        disabledValues={['u', 't']}
+        onChange={onChange}
+      />,
+    )
+
+    for (const label of ['Development', 'Test']) {
+      const button = screen.getByRole('button', { name: label })
+      expect(button).toBeDisabled()
+      fireEvent.click(button)
+    }
+    expect(onChange).not.toHaveBeenCalled()
+
+    fireEvent.click(screen.getByRole('button', { name: 'PreProd' }))
+    expect(onChange).toHaveBeenCalledWith('q')
   })
 })

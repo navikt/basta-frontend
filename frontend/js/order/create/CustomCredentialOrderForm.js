@@ -24,7 +24,7 @@ export class CustomCredentialOrderForm extends Component {
   constructor(props) {
     super(props)
     this.state = {
-      environmentClass: 'u',
+      environmentClass: 'q',
       ...initialState,
     }
   }
@@ -53,7 +53,11 @@ export class CustomCredentialOrderForm extends Component {
   }
 
   validOrder() {
-    return !this.props.existInAD && this.state.username !== ''
+    return (
+      !['u', 't'].includes(this.state.environmentClass) &&
+      !this.props.existInAD &&
+      this.state.username !== ''
+    )
   }
 
   render() {
@@ -72,6 +76,7 @@ export class CustomCredentialOrderForm extends Component {
           </div>
           <div className="orderFormItems">
             <EnvironmentClassButtonGroup
+              disabledValues={['u', 't']}
               value={environmentClass}
               onChange={(v) => this.handleChange('environmentClass', v)}
             />

@@ -31,7 +31,7 @@ export class BigIPOrderForm extends Component {
   constructor(props) {
     super(props)
     this.state = {
-      environmentClass: 'u',
+      environmentClass: 'q',
       ...initialState,
     }
   }
@@ -48,6 +48,7 @@ export class BigIPOrderForm extends Component {
 
   validOrder() {
     return (
+      !['u', 't'].includes(this.state.environmentClass) &&
       this.state.environmentName.length > 0 &&
       this.state.application.length > 0 &&
       this.state.virtualserver.length > 0 &&
@@ -99,6 +100,7 @@ export class BigIPOrderForm extends Component {
               show={true}
             />
             <EnvironmentClassButtonGroup
+              disabledValues={['u', 't']}
               value={environmentClass}
               onChange={(v) => this.handleChange('environmentClass', v)}
             />
