@@ -111,18 +111,4 @@ export const orderTypes = [
     url: '/create/wasdmgr',
     access: ['ROLE_SUPERUSER'],
   },
-  {
-    title: 'BPM',
-    description: 'Node',
-    image: wasImage,
-    url: '/create/bpmnode',
-    access: ['ROLE_SUPERUSER'],
-  },
-  {
-    title: 'BPM',
-    description: 'Deployment Manager',
-    image: wasImage,
-    url: '/create/bpmdmgr',
-    access: ['ROLE_SUPERUSER'],
-  },
 ]
