@@ -53,7 +53,7 @@ const orderFields = {
     description: 'GB',
     fieldType: 'number',
     min: 0,
-    max: 100,
+    max: 200,
     value: 0,
   },
   description: {
