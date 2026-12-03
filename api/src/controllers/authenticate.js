@@ -5,6 +5,12 @@ exports.ensureAuthenticated = () => {
     if (authHeader && authHeader.startsWith('Bearer ')) {
       return next()
     }
-    res.redirect(`/oauth2/login?redirect=${encodeURIComponent(req.originalUrl)}`)
+    if (
+      req.get('Accept')?.includes('text/html') ||
+      (req.get('Sec-Fetch-Dest') === 'document' && req.get('Sec-Fetch-Mode') === 'navigate')
+    ) {
+      return res.redirect(`/oauth2/login?redirect=${encodeURIComponent(req.originalUrl)}`)
+    }
+    res.status(401).send('Unauthorized')
   }
 }

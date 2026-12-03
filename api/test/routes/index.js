@@ -17,4 +17,8 @@ router.get(`/user/profile`, user.getUserProfile())
 
 router.get(`/user/session`, user.userSessionLookup())
 
+router.get('/oauth2/login', (req, res) => res.redirect('/'))
+
+router.get('/oauth2/logout', (req, res) => res.redirect('/logged-out'))
+
 module.exports = router
