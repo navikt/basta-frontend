@@ -1,4 +1,7 @@
 import React from 'react'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import less from 'less/dist/less-node.cjs'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { OrderButtonGroup } from './OrderButtonGroup'
 
@@ -45,5 +48,33 @@ describe('(Component) OrderButtonGroup', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'PreProd' }))
     expect(onChange).toHaveBeenCalledWith('q')
+  })
+
+  it('styles disabled buttons consistently, including the first button', async () => {
+    const filename = resolve(__dirname, '../../index.less')
+    const { css } = await less.render(readFileSync(filename, 'utf8'), { filename })
+    const style = document.createElement('style')
+    style.textContent = css
+    document.head.appendChild(style)
+
+    try {
+      render(
+        <OrderButtonGroup
+          alternatives={[
+            { label: 'Development', value: 'u' },
+            { label: 'Test', value: 't' },
+          ]}
+          disabledValues={['u', 't']}
+        />,
+      )
+
+      for (const name of ['Development', 'Test']) {
+        const computedStyle = window.getComputedStyle(screen.getByRole('button', { name }))
+        expect(computedStyle.backgroundColor).toBe('rgb(221, 221, 221)')
+        expect(computedStyle.cursor).toBe('not-allowed')
+      }
+    } finally {
+      style.remove()
+    }
   })
 })

@@ -120,7 +120,7 @@ input:checked + .formComponentCheckBox:before {
   color: @inverse-font-color;
 }
 
-.formComponentButtonGroup button + .disabled {
+.formComponentButtonGroup button.disabled {
   display: inline-block;
   background-color: #ddd;
   border: 1px solid @border-color;
@@ -129,7 +129,7 @@ input:checked + .formComponentCheckBox:before {
   padding: 10px 24px;
   cursor: not-allowed;
 }
-.formComponentButtonGroup button:hover + .disabled {
+.formComponentButtonGroup button.disabled:hover {
   display: inline-block;
   background-color: #ddd !important;
   border: 1px solid @border-color;
