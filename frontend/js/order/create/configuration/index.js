@@ -1,8 +1,6 @@
 // Create forms
 import developertools from './developertools'
 import wildflynode from './wildflynode'
-import bpmnode from './bpmnode'
-import bpmdmgr from './bpmdmgr'
 import wasnode from './wasnode'
 import wasdmgr from './wasdmgr'
 import redhat from './redhat'
@@ -18,8 +16,6 @@ module.exports = {
   // Create
   developertools,
   wildflynode,
-  bpmnode,
-  bpmdmgr,
   wasnode,
   wasdmgr,
   redhat,
@@ -27,7 +23,7 @@ module.exports = {
   windows,
 
   // Operate
-  credentials
+  credentials,
   //mqchannels,
   //mqqueues
 }
