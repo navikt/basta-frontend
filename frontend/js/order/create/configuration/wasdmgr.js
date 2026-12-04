@@ -20,7 +20,7 @@ const orderFields = {
   },
   environmentClass: {
     fieldType: 'environmentClass',
-    value: 'u',
+    value: 'q',
   },
   zone: {
     fieldType: 'zone',

@@ -5,7 +5,7 @@ const orderApiPath = '/rest/vm/orders/windows'
 const orderFields = {
   environmentClass: {
     fieldType: 'environmentClass',
-    value: 'u',
+    value: 'q',
   },
   zone: {
     fieldType: 'zone',

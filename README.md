@@ -26,6 +26,11 @@ pnpm mockend
 pnpm offline
 ```
 
+Kjør kommandoene i hver sin terminal og åpne http://localhost:1234/.
+Parcel videresender `/user`, `/rest` og `/oauth2` til offline-serveren på port 8080.
+Port 8080 må være ledig før `pnpm offline` startes. Start Parcel på nytt hvis proxy-oppsettet endres.
+Offline-serveren returnerer en mock-bruker uten Azure-innlogging.
+
 Api gir det et mock api som simulerer basta backend
 
 ## Brukerdata

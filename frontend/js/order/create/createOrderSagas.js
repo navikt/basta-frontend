@@ -26,6 +26,10 @@ export function* submitForm(action) {
   const apiPath = action.apiPath
 
   try {
+    if (['u', 't'].includes(action.orders.environmentClass)) {
+      throw 'Creating orders in Development and Test is disabled.'
+    }
+
     value = yield call(postForm, apiPath, action.orders)
     yield put({ type: FORM_SUBMIT_SUCCESSFUL, value })
 

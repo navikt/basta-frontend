@@ -10,7 +10,7 @@ const orderFields = {
       { label: 'PreProd', value: 'q' },
       { label: 'Production', value: 'p' },
     ],
-    value: 'u',
+    value: 'q',
   },
   manager: {
     label: 'Queue manager',

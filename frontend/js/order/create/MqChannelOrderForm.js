@@ -27,7 +27,7 @@ export class MqChannelOrderForm extends Component {
   constructor(props) {
     super(props)
     this.state = {
-      environmentClass: 'u',
+      environmentClass: 'q',
       ...initialState,
     }
   }
@@ -57,6 +57,7 @@ export class MqChannelOrderForm extends Component {
     const { environmentName, application, queueManager, mqChannelName, fasitAlias } = this.state
 
     return (
+      !['u', 't'].includes(this.state.environmentClass) &&
       environmentName.length > 0 &&
       application.length > 0 &&
       queueManager.length > 0 &&
@@ -88,6 +89,7 @@ export class MqChannelOrderForm extends Component {
           </div>
           <div className="orderFormItems">
             <EnvironmentClassButtonGroup
+              disabledValues={['u', 't']}
               value={environmentClass}
               onChange={(v) => this.handleChange('environmentClass', v)}
             />

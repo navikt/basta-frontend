@@ -49,6 +49,10 @@ export class ServerOrderForm extends Component {
   }
 
   validOrder() {
+    if (['u', 't'].includes(this.state.environmentClass)) {
+      return false
+    }
+
     return Object.keys(this.orderFields)
       .filter((orderFieldKey) => this.unvalidatableField(orderFieldKey))
       .map((orderFieldKey) => this.isValidField(orderFieldKey))
@@ -136,6 +140,7 @@ export class ServerOrderForm extends Component {
                   return (
                     <EnvironmentClassButtonGroup
                       key={orderFieldKey}
+                      disabledValues={['u', 't']}
                       value={this.state[orderFieldKey]}
                       onChange={(v) => this.handleChange(orderFieldKey, v)}
                     />

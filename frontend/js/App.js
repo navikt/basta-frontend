@@ -10,12 +10,12 @@ import { closeNavMenu, toggleNavMenu } from './commonUi/menus/actionCreators'
 import { getOrderHistory } from './history/actionCreators'
 import NavMenu from './commonUi/menus/NavMenu'
 import NavUserMenu from './commonUi/menus/NavUserMenu'
-import Login from './commonUi/login/Login'
 import Services from './common/components/Services'
 import ActiveNotificationsList from './notifications/ActiveNotificationsList'
 import moment from 'moment'
+import { USER_SESSION_EXPIRED } from './actionTypes'
 
-class App extends Component {
+export class App extends Component {
   navigate(location) {
     if (location === 'History') location = '/'
     history.push(location.toLowerCase())
@@ -23,8 +23,16 @@ class App extends Component {
 
   componentDidMount() {
     const { dispatch } = this.props
+    this.handleSessionExpired = () => dispatch({ type: USER_SESSION_EXPIRED })
+    window.addEventListener('basta:session-expired', this.handleSessionExpired)
     moment.locale('no-nb')
-    dispatch(initializeApplication())
+    if (this.props.location.pathname !== '/logged-out') {
+      dispatch(initializeApplication())
+    }
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('basta:session-expired', this.handleSessionExpired)
   }
 
   componentDidUpdate(prevProps, prevState) {
@@ -34,49 +42,60 @@ class App extends Component {
   }
 
   render() {
-    const { appReady, user, dispatch } = this.props
+    const { appReady, user, dispatch, location } = this.props
 
-    if (appReady) {
-      return !user.isUserAuthenticated ? (
-        <Login location={location} />
-      ) : (
-        <div className="wrapper" onClick={() => this.setState({ time: 0 })}>
-          <header>
-            <div className="navBasta">
-              <div className="navBrand" onClick={() => history.push('/')}>
-                <span className="fa-stack fa-2x navLogo">
-                  <i className="fa fa-circle fa-stack-2x" />
-                  <i className="fa fa-cubes fa-stack-1x fa-inverse" />
-                </span>
-              </div>
-            </div>
-
-            <NavMenu />
-            <div className="navMenuRight">
-              <NavUserMenu user={user} userLogout={userLogout} dispatch={dispatch} />
-            </div>
-          </header>
-
-          <nav>
-            <div className="mobileMenu">
-              <NavUserMenu user={user} userLogout={userLogout} dispatch={dispatch} />
-              <div className="navButton" onClick={() => this.props.dispatch(toggleNavMenu())}>
-                <i className="fa fa-bars fa-2x navSmallButton" />
-              </div>
-            </div>
-          </nav>
-          <div className="navRight" />
-          <main onClick={() => this.props.dispatch(closeNavMenu())}>
-            <Services />
-            <NavMenuSmall />
-            <ActiveNotificationsList />
-            <Routes />
-          </main>
-        </div>
+    if (location.pathname === '/logged-out') {
+      return (
+        <main>
+          <h1>Signed out of Basta</h1>
+          <a href="/oauth2/login">Sign in again</a>
+        </main>
       )
-    } else {
-      return null
     }
+
+    if (!appReady || !user.isUserAuthenticated) {
+      return user.requestFailed ? (
+        <main role="alert">
+          Unable to load your user profile. Check that the API is available, then refresh the page.
+        </main>
+      ) : null
+    }
+
+    return (
+      <div className="wrapper" onClick={() => this.setState({ time: 0 })}>
+        <header>
+          <div className="navBasta">
+            <div className="navBrand" onClick={() => history.push('/')}>
+              <span className="fa-stack fa-2x navLogo">
+                <i className="fa fa-circle fa-stack-2x" />
+                <i className="fa fa-cubes fa-stack-1x fa-inverse" />
+              </span>
+            </div>
+          </div>
+
+          <NavMenu />
+          <div className="navMenuRight">
+            <NavUserMenu user={user} userLogout={userLogout} dispatch={dispatch} />
+          </div>
+        </header>
+
+        <nav>
+          <div className="mobileMenu">
+            <NavUserMenu user={user} userLogout={userLogout} dispatch={dispatch} />
+            <div className="navButton" onClick={() => this.props.dispatch(toggleNavMenu())}>
+              <i className="fa fa-bars fa-2x navSmallButton" />
+            </div>
+          </div>
+        </nav>
+        <div className="navRight" />
+        <main onClick={() => this.props.dispatch(closeNavMenu())}>
+          <Services />
+          <NavMenuSmall />
+          <ActiveNotificationsList />
+          <Routes />
+        </main>
+      </div>
+    )
   }
 }
 

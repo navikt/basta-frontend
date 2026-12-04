@@ -5,20 +5,24 @@ export const resolveOrigin = () => {
   return url.origin
 }
 
-export const getUrl = url => {
+export const getUrl = (url) => {
   // Small fix so js can fetch data regardless of current browser url
   const origin = resolveOrigin()
   const init = {
     credentials: 'include',
-    method: 'GET'
+    method: 'GET',
   }
-  return fetch(`${origin}${url}`, init).then(async res => {
+  return fetch(`${origin}${url}`, init).then(async (res) => {
+    if (res.status === 401) {
+      window.dispatchEvent(new Event('basta:session-expired'))
+    }
+
     if (res.status === NO_CONTENT) {
       return []
     }
 
     if (res.ok) {
-      const json = res.json().then(json => {
+      const json = res.json().then((json) => {
         return json
       })
       return json
@@ -45,13 +49,17 @@ const submitForm = (url, method, form) => {
     credentials: 'include',
     method: `${method}`,
     mode: 'cors',
-    body: JSON.stringify(form)
-  }).then(async res => {
+    body: JSON.stringify(form),
+  }).then(async (res) => {
+    if (res.status === 401) {
+      window.dispatchEvent(new Event('basta:session-expired'))
+    }
+
     if (res.ok) {
       const contentLength = res.headers.get('content-length')
 
       if (contentLength > 0) {
-        const json = res.json().then(json => {
+        const json = res.json().then((json) => {
           return json
         })
         return json
@@ -67,7 +75,7 @@ const submitForm = (url, method, form) => {
 export const isAvailable = (access, roles) => {
   if (!access) return true
   let validAccess = false
-  roles.forEach(role => {
+  roles.forEach((role) => {
     if (access.includes(role)) {
       validAccess = true
     }
