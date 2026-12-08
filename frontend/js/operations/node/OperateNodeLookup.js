@@ -102,6 +102,8 @@ export class OperateNodeLookup extends Component {
 
   isMqHost(hostname) {
     const mqHostnames = [
+      'a01apvl245.adeo.no',
+      'a01apvl246.adeo.no',
       'a01apvl247.adeo.no',
       'a01apvl269.adeo.no',
       'a01apvl270.adeo.no',
@@ -113,7 +115,13 @@ export class OperateNodeLookup extends Component {
       'a01apvl283.adeo.no',
       'a01apvl284.adeo.no',
       'a01apvl285.adeo.no',
-      'a01apvl286.adeo.no'
+      'a01apvl286.adeo.no',
+      'a01apvl288.adeo.no',
+      'a01apvl289.adeo.no',
+      'a01apvl290.adeo.no',
+      'a01apvl298.adeo.no',
+      'a01apvl299.adeo.no',
+      'a01apvl300.adeo.no'
     ]
 
     return mqHostnames.includes(hostname)
