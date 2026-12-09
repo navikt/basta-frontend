@@ -249,8 +249,8 @@ importers:
         specifier: ^8.1.4
         version: 8.1.4
       '@babel/plugin-transform-regenerator':
-        specifier: ^8.1.4
-        version: 8.1.4(@babel/core@8.1.4)
+        specifier: ^8.1.5
+        version: 8.1.5(@babel/core@8.1.4)
       '@babel/plugin-transform-runtime':
         specifier: ^8.1.2
         version: 8.1.2(@babel/core@8.1.4)
@@ -463,6 +463,12 @@ packages:
 
   '@babel/helper-plugin-utils@8.0.1':
     resolution: {integrity: sha512-3PKFgjTyPlhFhorfP+SjKQxLViIL++zWjFOO4hGriYU+Bsm983DxEM1JmDRJVWXV0O9npu+xXRqz7Pbd3mh70g==}
+    engines: {node: ^22.18.0 || >=24.11.0}
+    peerDependencies:
+      '@babel/core': ^8.0.0
+
+  '@babel/helper-plugin-utils@8.1.5':
+    resolution: {integrity: sha512-X3E0eEi4cxf7qho5pHWZcfbLOdbky490crz+HUzEKZAIJUrd6ug/4L/5GuFljOEPF46dojslJ6/pdhmrzTfDEw==}
     engines: {node: ^22.18.0 || >=24.11.0}
     peerDependencies:
       '@babel/core': ^8.0.0
@@ -920,8 +926,8 @@ packages:
     peerDependencies:
       '@babel/core': ^8.0.0
 
-  '@babel/plugin-transform-regenerator@8.1.4':
-    resolution: {integrity: sha512-F5RgdqpgPpA36lfzIh6W8mIEObhms8h5j9X9z610pyUNT+t5gMO3LSZr+KO6K9Y4xQSTjVo5DYeQuSGJtMDA2A==}
+  '@babel/plugin-transform-regenerator@8.1.5':
+    resolution: {integrity: sha512-06YAEEsatkpX86FPMgJSdUfz92PVyCAaXys3Mgel/rfOVTd5tzTtw2yVptZYCOHCvujlv9x/aYUiuS6RZXI4HQ==}
     engines: {node: ^22.18.0 || >=24.11.0}
     peerDependencies:
       '@babel/core': ^8.0.0
@@ -4222,6 +4228,10 @@ snapshots:
     dependencies:
       '@babel/core': 8.1.4
 
+  '@babel/helper-plugin-utils@8.1.5(@babel/core@8.1.4)':
+    dependencies:
+      '@babel/core': 8.1.4
+
   '@babel/helper-remap-async-to-generator@8.0.1(@babel/core@8.1.4)':
     dependencies:
       '@babel/core': 8.1.4
@@ -4727,10 +4737,10 @@ snapshots:
       '@babel/helper-annotate-as-pure': 8.0.0
       '@babel/helper-plugin-utils': 8.0.1(@babel/core@8.1.4)
 
-  '@babel/plugin-transform-regenerator@8.1.4(@babel/core@8.1.4)':
+  '@babel/plugin-transform-regenerator@8.1.5(@babel/core@8.1.4)':
     dependencies:
       '@babel/core': 8.1.4
-      '@babel/helper-plugin-utils': 8.0.1(@babel/core@8.1.4)
+      '@babel/helper-plugin-utils': 8.1.5(@babel/core@8.1.4)
 
   '@babel/plugin-transform-regexp-modifiers@8.0.1(@babel/core@8.1.4)':
     dependencies:
@@ -4850,7 +4860,7 @@ snapshots:
       '@babel/plugin-transform-private-methods': 8.0.1(@babel/core@8.1.4)
       '@babel/plugin-transform-private-property-in-object': 8.1.4(@babel/core@8.1.4)
       '@babel/plugin-transform-property-literals': 8.0.1(@babel/core@8.1.4)
-      '@babel/plugin-transform-regenerator': 8.1.4(@babel/core@8.1.4)
+      '@babel/plugin-transform-regenerator': 8.1.5(@babel/core@8.1.4)
       '@babel/plugin-transform-regexp-modifiers': 8.0.1(@babel/core@8.1.4)
       '@babel/plugin-transform-reserved-words': 8.0.1(@babel/core@8.1.4)
       '@babel/plugin-transform-shorthand-properties': 8.0.1(@babel/core@8.1.4)
