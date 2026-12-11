@@ -24,7 +24,7 @@ describe('form response handling', () => {
     await expect(request('/rest/vm/orders/linux', {})).resolves.toEqual({ orderId: '42960' })
   })
 
-  it('supports a relative Location header', async () => {
+  it('supports a root-relative Location header', async () => {
     global.fetch = jest.fn().mockResolvedValue({
       status: 201,
       ok: true,
@@ -34,6 +34,24 @@ describe('form response handling', () => {
 
     await expect(postForm('/rest/vm/orders/linux', {})).resolves.toEqual({ orderId: '42960' })
   })
+
+  it.each([
+    ['the response URL', 'https://example.test/rest/orders/adgroups', '/rest/vm/orders/linux'],
+    ['the request URL when the response URL is empty', '', '/rest/orders/adgroups'],
+  ])(
+    'resolves a path-relative Location header against %s',
+    async (_base, responseUrl, requestUrl) => {
+      global.fetch = jest.fn().mockResolvedValue({
+        status: 201,
+        ok: true,
+        url: responseUrl,
+        text: async () => '',
+        headers: { get: (name) => (name === 'location' ? '42960' : null) },
+      })
+
+      await expect(postForm(requestUrl, {})).resolves.toEqual({ orderId: '42960' })
+    },
+  )
 
   it('reads JSON without requiring Content-Length and prefers it over Location', async () => {
     global.fetch = jest.fn().mockResolvedValue({

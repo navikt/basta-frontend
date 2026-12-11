@@ -64,7 +64,7 @@ const submitForm = (url, method, form) => {
 
       const location = res.headers.get('location')
       if (location) {
-        const pathname = new URL(location, window.location.href).pathname
+        const pathname = new URL(location, res.url || new URL(url, window.location.href)).pathname
         const match = pathname.match(/^\/rest\/orders\/([^/]+)\/?$/)
         if (match) {
           return { orderId: match[1] }
