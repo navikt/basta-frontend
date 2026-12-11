@@ -5,6 +5,75 @@ import orderReducer from '../containers/order/reducers'
 import * as matchers from 'redux-saga-test-plan/matchers'
 import { throwError } from 'redux-saga-test-plan/providers'
 import { getUrl, postForm } from '../common/utils'
+import history from '../common/history'
+
+describe('submission redirects', () => {
+  let push
+  const originalFetch = global.fetch
+
+  beforeEach(() => {
+    push = jest.spyOn(history, 'push').mockImplementation(() => {})
+  })
+
+  afterEach(() => {
+    global.fetch = originalFetch
+    jest.restoreAllMocks()
+  })
+
+  it('opens the order from a 201 Location response and stores its ID', async () => {
+    global.fetch = jest.fn().mockResolvedValue({
+      status: 201,
+      ok: true,
+      text: async () => '',
+      headers: {
+        get: (name) =>
+          name === 'location' ? 'https://basta.prod-fss-pub.nais.io/rest/orders/42960' : null,
+      },
+    })
+
+    const result = await expectSaga(submitForm, {
+      orders: { environmentClass: 'q' },
+      apiPath: '/rest/vm/orders/linux',
+    })
+      .withReducer(orderReducer)
+      .put({ type: 'FORM_SUBMITTING' })
+      .put({ type: 'FORM_SUBMIT_SUCCESSFUL', value: { orderId: '42960' } })
+      .put({ type: 'HISTORY_REQUEST' })
+      .run()
+
+    expect(push).toHaveBeenCalledWith('/orders/42960')
+    expect(result.storeState.form).toEqual({ submitting: false, id: '42960', error: null })
+  })
+
+  it.each([{ id: 6969 }, { orderId: 6969 }, 6969, '6969'])(
+    'preserves redirects for JSON responses: %p',
+    async (value) => {
+      await expectSaga(submitForm, { orders: {}, apiPath: '/rest/orders' })
+        .provide([[matchers.call.fn(postForm), value]])
+        .put({ type: 'FORM_SUBMIT_SUCCESSFUL', value })
+        .run()
+
+      expect(push).toHaveBeenCalledWith('/orders/6969')
+    },
+  )
+
+  it.each(['', null, {}, { id: '' }])(
+    'shows a warning without redirecting when no order ID is returned: %p',
+    async (value) => {
+      await expectSaga(submitForm, { orders: {}, apiPath: '/rest/orders' })
+        .provide([[matchers.call.fn(postForm), value]])
+        .put({
+          type: 'FORM_SUBMIT_FAILED',
+          error:
+            'The order was submitted, but no order ID was returned. Check order history before submitting again.',
+        })
+        .not.put.actionType('FORM_SUBMIT_SUCCESSFUL')
+        .run()
+
+      expect(push).not.toHaveBeenCalled()
+    },
+  )
+})
 
 it.each(['u', 't'])('rejects create orders in %s without posting them', (environmentClass) => {
   return expectSaga(submitForm, { orders: { environmentClass }, apiPath: '/rest/vm/orders/linux' })
