@@ -31,10 +31,13 @@ export function* submitForm(action) {
     }
 
     value = yield call(postForm, apiPath, action.orders)
+
+    const orderId = value?.id ?? value?.orderId ?? value
+    if (!['string', 'number'].includes(typeof orderId) || String(orderId).trim() === '') {
+      throw 'The order was submitted, but no order ID was returned. Check order history before submitting again.'
+    }
+
     yield put({ type: FORM_SUBMIT_SUCCESSFUL, value })
-
-    const orderId = value.id ? value.id : value
-
     yield history.push(`/orders/${orderId}`)
     yield put({ type: HISTORY_REQUEST })
   } catch (error) {

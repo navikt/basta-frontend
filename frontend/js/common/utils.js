@@ -56,13 +56,19 @@ const submitForm = (url, method, form) => {
     }
 
     if (res.ok) {
-      const contentLength = res.headers.get('content-length')
+      const body = await res.text()
 
-      if (contentLength > 0) {
-        const json = res.json().then((json) => {
-          return json
-        })
-        return json
+      if (body.trim()) {
+        return JSON.parse(body)
+      }
+
+      const location = res.headers.get('location')
+      if (location) {
+        const pathname = new URL(location, res.url || new URL(url, window.location.href)).pathname
+        const match = pathname.match(/^\/rest\/orders\/([^/]+)\/?$/)
+        if (match) {
+          return { orderId: match[1] }
+        }
       }
       return ''
     } else {

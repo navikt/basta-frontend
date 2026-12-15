@@ -8,7 +8,7 @@ import {
   STATUSLOG_REQUEST_FAILED,
   ORDER_FETCHING,
   ORDER_RECEIVED,
-  ORDER_REQUEST_FAILED
+  ORDER_REQUEST_FAILED,
 } from '../../actionTypes'
 
 export default (
@@ -16,20 +16,20 @@ export default (
     form: {
       submitting: false,
       id: null,
-      error: null
+      error: null,
     },
     details: {
       fetching: false,
       data: null,
-      error: null
+      error: null,
     },
     statuslog: {
       fetching: false,
       data: null,
-      error: null
-    }
+      error: null,
+    },
   },
-  action
+  action,
 ) => {
   switch (action.type) {
     // ORDERFORM
@@ -41,8 +41,8 @@ export default (
           ...state.form,
           submitting: true,
           id: null,
-          error: null
-        }
+          error: null,
+        },
       }
     case RESET_FORM:
       return {
@@ -50,8 +50,8 @@ export default (
         form: {
           submitting: false,
           id: null,
-          error: null
-        }
+          error: null,
+        },
       }
     case FORM_SUBMIT_SUCCESSFUL:
       return {
@@ -59,9 +59,9 @@ export default (
         form: {
           ...state.form,
           submitting: false,
-          id: action.value.id,
-          error: null
-        }
+          id: action.value.id ?? action.value.orderId ?? action.value,
+          error: null,
+        },
       }
     case FORM_SUBMIT_FAILED:
       return {
@@ -70,8 +70,8 @@ export default (
           ...state.form,
           submitting: false,
           id: null,
-          error: action.error
-        }
+          error: action.error,
+        },
       }
 
     // STATUSLOG
@@ -83,8 +83,8 @@ export default (
           ...state.statuslog,
           fetching: true,
           data: null,
-          error: null
-        }
+          error: null,
+        },
       }
     case STATUSLOG_RECEIVED:
       return {
@@ -93,8 +93,8 @@ export default (
           ...state.statuslog,
           fetching: false,
           data: action.value,
-          error: null
-        }
+          error: null,
+        },
       }
     case STATUSLOG_REQUEST_FAILED:
       return {
@@ -103,8 +103,8 @@ export default (
           ...state.statuslog,
           fetching: false,
           data: null,
-          error: action.error
-        }
+          error: action.error,
+        },
       }
 
     // ORDER
@@ -116,8 +116,8 @@ export default (
           ...state.details,
           fetching: true,
           data: null,
-          error: null
-        }
+          error: null,
+        },
       }
     case ORDER_RECEIVED:
       return {
@@ -126,8 +126,8 @@ export default (
           ...state.details,
           fetching: false,
           data: action.value,
-          error: null
-        }
+          error: null,
+        },
       }
     case ORDER_REQUEST_FAILED:
       return {
@@ -136,8 +136,8 @@ export default (
           ...state.details,
           fetching: false,
           data: null,
-          error: action.error
-        }
+          error: action.error,
+        },
       }
     default:
       return state
