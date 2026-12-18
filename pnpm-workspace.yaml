@@ -1,3 +1,7 @@
+overrides:
+  # Parcel's JSON sourcemap parser passes a dialect rejected by Lezer LR 1.4.14.
+  '@mischnic/json-sourcemap>@lezer/lr': 1.4.13
+
 allowBuilds:
   '@parcel/watcher': true
   '@swc/core': true
